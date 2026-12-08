@@ -14,15 +14,15 @@ export const Contact = () => {
 
   
 
-
+const SERVICE_ID = "service_sghdhaf";
+const TEMPLATE_ID = "template_8z2mlfs";
+const PUBLIC_KEY = "9_mAv5RsVBrfzeOJw";
 const handleSubmit = (e) => {
     e.preventDefault()
 
-emailjs.sendForm(import.meta.env.VITE_SERVICE_ID, import.meta.env.VITE_TEMPLATE_ID, e.target, import.meta.env.VITE_PUBLIC_KEY).then((result) => {
-    alert("Message Sent!");
-    setFormData({name:"", email:"", message:""})
-
-
+emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, e.target, PUBLIC_KEY).then((result) => {
+    alert("Message sent successfully! I will get back to you as soon as possible. Thank you for reaching out.");
+    setFormData({name: "", email: "", message: ""});
 }).catch(() => alert("Oops! Something went wrong. Please try again. "));
 
 };
@@ -30,56 +30,53 @@ emailjs.sendForm(import.meta.env.VITE_SERVICE_ID, import.meta.env.VITE_TEMPLATE_
 
 
     return (
-        <section
-id="contact"
-            className="min-h-screen flex items-center justify-center py-20"
-        > 
+        <section id="contact" className="contact-form-section">
             <RevealOnScroll>
-            <div className="px-4 w-150">
-
-                    <h2 className="text-3xl font-bold mb-8 bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent text-center">
-                        Get in touch
-                    </h2>
-                    <form className="space-y-6" onSubmit={handleSubmit}>
-                        <div className="relative">
+            <div className="contact-form-content">
+                    <h2>Tell me about your project.</h2>
+                    <form className="contact-form-fields" onSubmit={handleSubmit}>
+                        <div className="contact-form-field">
+                            <label htmlFor="name">YOUR NAME</label>
                             <input
                                 type="text"
                                 id="name"
                                 name="name"
                                 required
                                 value={formData.name}
-                                className="w-full bg-white/5 border border-white/10 rounded px-4 py-3 text-white transition focus:outline-none focus:border-blue-500 focus:bg-blue-500/5"
-                           placeholder="Name..."
+                                className="contact-form-input"
+                           placeholder="Your name"
                            onChange={(e) => setFormData({...formData, name: e.target.value})}
                            />
                         </div>
 
-                        <div className="relative">
+                        <div className="contact-form-field">
+                            <label htmlFor="email">YOUR EMAIL</label>
                             <input
                                 type="email"
                                 id="email"
                                 name="email"
                                 required
                                 value={formData.email}
-                                className="w-full bg-white/5 border border-white/10 rounded px-4 py-3 text-white transition focus:outline-none focus:border-blue-500 focus:bg-blue-500/5"
-                           placeholder="example@gmail.com..."
+                                className="contact-form-input"
+                           placeholder="you@example.com"
                            onChange={(e) => setFormData({...formData, email: e.target.value})}
                            />
                         </div>
 
-                        <div className="relative">
+                        <div className="contact-form-field contact-form-message">
+                            <label htmlFor="message">TELL ME A LITTLE ABOUT YOUR PROJECT</label>
                             <textarea
                                 id="message"
                                 name="message"
                                 required
                                 rows={5}
                                 value={formData.message}
-                                className="w-full bg-white/5 border border-white/10 rounded px-4 py-3 text-white transition focus:outline-none focus:border-blue-500 focus:bg-blue-500/5"
-                           placeholder="Your Message..."
+                                className="contact-form-input"
+                           placeholder="Goals, timeline, or anything that helps me understand the idea."
                            onChange={(e) => setFormData({...formData, message: e.target.value})}
                            />
                         </div>
-<button type="submit" className="w-full bg-blue-500 text-white py-3 px-6 rounded font-medium transition relative overflow-hidden hover:-translate-y-0.5 hover:shadow-[0_0_15px_rgba(59,130,246,0.4)] ">Send Message</button>
+<button type="submit" className="contact-form-submit">[ SEND MESSAGE ] <span>↗</span></button>
                     </form>
                 </div>
             </RevealOnScroll>

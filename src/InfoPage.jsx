@@ -130,6 +130,25 @@ const EducationTimeline = () => {
 export const InfoPage = () => {
   const [menuOpen, setMenuOpen] = useState(false);
 
+  useEffect(() => {
+    const sections = document.querySelectorAll('.info-page-main > section, .info-page-main > footer, .who-followup > .who-section');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+      sections.forEach((section) => section.classList.add('is-in-view'));
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in-view');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.01, rootMargin: '0px 0px -4% 0px' });
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className="info-page-shell">
       <Navbar menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
@@ -138,7 +157,7 @@ export const InfoPage = () => {
         <section className="info-about-hero" style={{ '--info-art': `url(${infoArtwork})` }}>
           <div className="info-about-inner">
             <div className="info-eyebrow"><span /> A LITTLE ABOUT ME</div>
-            <h1>Design with intention.<br />Create with character.</h1>
+            <h1>Design with intention.<br />Create <em>with character.</em></h1>
             <div className="info-copy">
               <p className="info-lead">I’m Jigme Gyeltshen, a graphic and UI designer creating visual identities and digital experiences.</p>
               <p className="info-detail">I believe good design goes beyond appearance. It brings clarity to ideas, tells a story, and gives brands a visual language people remember.</p>
@@ -233,17 +252,47 @@ export const InfoPage = () => {
                   </div>
                 </div>
 
-                <div className="who-section who-approach">
-                  <div className="practice-eyebrow"><span /> 06 — THE APPROACH</div>
-                  <h3>Curious by nature. Creative by practice.</h3>
-                  <p className="practice-detail">I believe good design is more than appearance. It is about understanding people, identifying problems and creating solutions that make things simpler and more meaningful.</p>
-                  <p className="practice-detail">Whether I'm designing a visual identity, an application interface or a complete digital system, I approach every project with curiosity, attention to detail and a willingness to explore better ways of doing things.</p>
-                  <p className="who-closing">Have a project in mind? Let's create something meaningful together.</p>
-                </div>
+                <section className="who-footer">
+                  <div className="who-footer-kicker">[ LET'S CONNECT ]</div>
+                  <h2>Have an opportunity in mind?<span>Let's create something meaningful.</span></h2>
+                  <a className="who-footer-link" href={`${import.meta.env.BASE_URL}contact.html`}>[ GET IN TOUCH ]</a>
+                </section>
               </div>
             </div>
           </div>
         </section>
+        <footer className="info-site-footer">
+          <div className="info-site-footer-top">
+            <div className="info-footer-contact">
+              <div className="info-footer-label">START A CONVERSATION</div>
+              <a className="info-footer-email" href="mailto:jigme2128@gmail.com">jigme2128@gmail.com</a>
+              <a className="info-footer-phone" href="tel:+97517824022">+975 17824022</a>
+              <p>Explore my experience, education, and creative work. For professional opportunities or collaboration, feel free to get in touch.</p>
+            </div>
+            <div className="info-footer-column">
+              <div className="info-footer-label">PAGES</div>
+              <a href={`${import.meta.env.BASE_URL}#home`}>Home</a>
+              <a href={`${import.meta.env.BASE_URL}info.html`}>Info</a>
+              <a href={`${import.meta.env.BASE_URL}contact.html`}>Contact</a>
+            </div>
+            <div className="info-footer-column">
+              <div className="info-footer-label">SOCIAL</div>
+              <a href="https://www.tiktok.com/@webwispbhutan2025" target="_blank" rel="noreferrer">TikTok</a>
+              <a href="https://wa.me/97517824022" target="_blank" rel="noreferrer">WhatsApp</a>
+            </div>
+            <div className="info-footer-column">
+              <div className="info-footer-label">STUDIO</div>
+              <span>Thimphu, Bhutan</span>
+              <span>Collaborating worldwide</span>
+              <a href="mailto:jigme2128@gmail.com">jigme2128@gmail.com</a>
+            </div>
+          </div>
+          <a href={`${import.meta.env.BASE_URL}#home`} className="brand-mark info-footer-logo">JIGME<span>®</span></a>
+          <div className="info-footer-bottom">
+            <span>© 2026 JIGME. ALL RIGHTS RESERVED.</span>
+            <span>BASED IN THIMPHU, BHUTAN</span>
+          </div>
+        </footer>
       </main>
     </div>
   );

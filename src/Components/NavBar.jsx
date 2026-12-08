@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 
 export const Navbar = ({ menuOpen, setMenuOpen }) => {
   const home = import.meta.env.BASE_URL;
+  const contact = `${home}contact.html`;
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
@@ -14,8 +15,8 @@ export const Navbar = ({ menuOpen, setMenuOpen }) => {
         <span className="nav-location"><i /> THIMPHU, BHUTAN</span>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? 'CLOSE ×' : 'MENU +'}</button>
         <div className="nav-links">
-          <a href={`${home}#projects`}>WORK</a><a href={`${home}info.html`}>INFO</a><a href={`${home}#contact`}>CONTACT</a>
-          <a className="nav-project" href={`${home}#contact`}>[ START A PROJECT ]</a>
+          <a href={`${home}#projects`}>WORK</a><a href={`${home}info.html`}>INFO</a><a href={contact}>CONTACT</a>
+          <a className="nav-project" href={contact}>[ START A PROJECT ]</a>
         </div>
       </div>
     </nav>

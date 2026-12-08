@@ -5,6 +5,7 @@ import React, { useState, useEffect } from 'react';
 
 export const MobileMenu = ({menuOpen, setMenuOpen}) => {
     const home = import.meta.env.BASE_URL;
+    const contact = `${home}contact.html`;
 
     return( 
    <div 
@@ -60,7 +61,7 @@ className={`text-2xl font-semibold text-white my-4 transform transition-transfor
     >
         Projects
         </a>
-        <a  href={`${home}#contact`} 
+        <a  href={contact} 
         onClick={() => setMenuOpen(false)}
         className={`text-2xl font-semibold text-white my-4 transform transition-transform duration-300
             ${menuOpen

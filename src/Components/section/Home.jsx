@@ -1,5 +1,7 @@
 import heroBackground from '../../assets/hero-background.jpg';
 
+const contactPage = `${import.meta.env.BASE_URL}contact.html`;
+
 export const Home = () => (
   <section id="home" className="portfolio-hero" style={{ '--hero-art': `url(${heroBackground})` }}>
     <div className="hero-grain" aria-hidden="true" />
@@ -11,8 +13,8 @@ export const Home = () => (
         </div>
       </div>
       <div className="hero-footer">
-        <div className="hero-socials"><a href="#projects">INSTAGRAM</a><a href="#projects">BEHANCE</a><a href="#contact">LINKEDIN</a></div>
-        <a href="#contact" className="availability">[ AVAILABLE FOR PROJECTS ]</a>
+        <div className="hero-socials"><a href="#projects">INSTAGRAM</a><a href="#projects">BEHANCE</a><a href={contactPage}>LINKEDIN</a></div>
+        <a href={contactPage} className="availability">[ AVAILABLE FOR PROJECTS ]</a>
       </div>
     </div>
     <div className="hero-side-note">BRANDING&nbsp; · &nbsp;DIGITAL&nbsp; · &nbsp;ART DIRECTION</div>
