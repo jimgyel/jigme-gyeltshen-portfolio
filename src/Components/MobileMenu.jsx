@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 
 
 export const MobileMenu = ({menuOpen, setMenuOpen}) => {
+    const home = import.meta.env.BASE_URL;
 
     return( 
    <div 
@@ -27,7 +28,7 @@ aria-label="Close menu"
 </button>
 
 
-<a  href="#home" 
+<a  href={`${home}#home`} 
 onClick={() => setMenuOpen(false)}
 className={`text-2xl font-semibold text-white my-4 transform transition-transform duration-300
     ${menuOpen
@@ -37,7 +38,7 @@ className={`text-2xl font-semibold text-white my-4 transform transition-transfor
     `}
     > Home</a>
        
-        <a  href="#about" 
+        <a  href={`${home}info.html`} 
         onClick={() => setMenuOpen(false)}
         className={`text-2xl font-semibold text-white my-4 transform transition-transform duration-300
             ${menuOpen
@@ -46,9 +47,9 @@ className={`text-2xl font-semibold text-white my-4 transform transition-transfor
                 }
             `}
     >
-        About
+        Info
         </a>
-        <a  href="#projects" 
+        <a  href={`${home}#projects`} 
         onClick={() => setMenuOpen(false)}
         className={`text-2xl font-semibold text-white my-4 transform transition-transform duration-300
             ${menuOpen
@@ -59,7 +60,7 @@ className={`text-2xl font-semibold text-white my-4 transform transition-transfor
     >
         Projects
         </a>
-        <a  href="#contact" 
+        <a  href={`${home}#contact`} 
         onClick={() => setMenuOpen(false)}
         className={`text-2xl font-semibold text-white my-4 transform transition-transform duration-300
             ${menuOpen

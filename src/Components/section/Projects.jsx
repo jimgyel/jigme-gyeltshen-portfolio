@@ -1,113 +1,28 @@
-import { RevealOnScroll } from "../RevealOnScroll";
+import { RevealOnScroll } from '../RevealOnScroll';
 
-export const Projects = () => {
-    return <section id="projects" 
-    className="min-h-screen flex items-center justify-center py-20">
+const projects = [
+  { title: 'Monochrome', type: 'BRAND IDENTITY · 2025', image: 'photo-1594035910387-fea47794261f', tone: 'project-one' },
+  { title: 'Earthbound', type: 'PACKAGING · 2024', image: 'photo-1547887538-e3a2f32cb1cc', tone: 'project-two' },
+  { title: 'Quiet Form', type: 'ART DIRECTION · 2024', image: 'photo-1490312278390-ab64016e0aa9', tone: 'project-three' },
+  { title: 'Made of Bhutan', type: 'CAMPAIGN · 2023', image: 'photo-1500530855697-b586d89ba3ee', tone: 'project-four' },
+];
 
-<RevealOnScroll>
-
-<div className="max-w-5xl mx-auto px-4">
-<h2 className="text-3xl font-bold mb-8 bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent text-center">
-Featured Projects </h2>
-<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-    <div className="p-6 rounded-xl border border-white/10 hover:-translate-y-1 hover:border-blue-500/30 hover:shadow-[0_2px_8px_rgba(69,130,246,0.2)] transition">
-        <h3 className="text-xl font-bold mb-2">
-            Cloud Platform</h3>
-            <p className="text-grey-400 mb-4">
-                Scable cloud infrastructure management with real-time monitoring and automated scaling.
-            </p>
-            <div className="flex flex-wrap gap-2 mb-4">
-                {["React","node js" ,"AWS","Docker"].map((tech, key) => (
-                  <span key={key} 
-                  className="bg-blue-500/10 text-blue-500 py-1 px-3 rounded-full text-sm hover:bg-blue-500/20 
-                  hover:shadow-[0_2px_8px_rgba(59,130,246,0.1)] transition-all"
-                  >
-                      {tech}
-
-                  </span>
-               ) )}
-             </div>
-             <div className="flex justify-between items-center">
-                <a hred="#" className="text-blue-400 hover:text-blue-300 transition-colors my-4"> View Projects →</a>
-             </div>
-       
-       
-    </div>
-    <div className="p-6 rounded-xl border border-white/10 hover:-translate-y-1 hover:border-blue-500/30 hover:shadow-[0_2px_8px_rgba(69,130,246,0.2)] transition">
-        <h3 className="text-xl font-bold mb-2">
-            Cloud Platform</h3>
-            
-            <p className="text-grey-400 mb-4">
-                Scable cloud infrastructure management with real-time monitoring and automated scaling.
-            </p>
-            <div className="flex flex-wrap gap-2 mb-4">
-                {["React","node js" ,"AWS","Docker"].map((tech, key) => (
-                  <span key={key} 
-                  className="bg-blue-500/10 text-blue-500 py-1 px-3 rounded-full text-sm hover:bg-blue-500/20 
-                  hover:shadow-[0_2px_8px_rgba(59,130,246,0.1)] transition-all"
-                  >
-                      {tech}
-
-                  </span>
-               ) )}
-             </div>
-             <div className="flex justify-between items-center">
-                <a hred="#" className="text-blue-400 hover:text-blue-300 transition-colors my-4"> View Projects →</a>
-             </div>
-       
-        
-    </div>
-
-
-    <div className="p-6 rounded-xl border border-white/10 hover:-translate-y-1 hover:border-blue-500/30 hover:shadow-[0_2px_8px_rgba(69,130,246,0.2)] transition">
-        <h3 className="text-xl font-bold mb-2">
-            Cloud Platform</h3>
-            <p className="text-grey-400 mb-4">
-                Scable cloud infrastructure management with real-time monitoring and automated scaling.
-            </p>
-            <div className="flex flex-wrap gap-2 mb-4">
-                {["React","node js" ,"AWS","Docker"].map((tech, key) => (
-                  <span key={key} 
-                  className="bg-blue-500/10 text-blue-500 py-1 px-3 rounded-full text-sm hover:bg-blue-500/20 
-                  hover:shadow-[0_2px_8px_rgba(59,130,246,0.1)] transition-all"
-                  >
-                      {tech}
-
-                  </span>
-               ) )}
-             </div>
-             <div className="flex justify-between items-center">
-                <a hred="#" className="text-blue-400 hover:text-blue-300 transition-colors my-4"> View Projects →</a>
-             </div>
-       
-       
-    </div>
-
-    <div className="p-6 rounded-xl border border-white/10 hover:-translate-y-1 hover:border-blue-500/30 hover:shadow-[0_2px_8px_rgba(69,130,246,0.2)] transition">
-        <h3 className="text-xl font-bold mb-2">
-            Cloud Platform</h3>
-            <p className="text-grey-400 mb-4">
-                Scable cloud infrastructure management with real-time monitoring and automated scaling.
-            </p>
-            <div className="flex flex-wrap gap-2 mb-4">
-                {["React","node js" ,"AWS","Docker"].map((tech, key) => (
-                  <span key={key} 
-                  className="bg-blue-500/10 text-blue-500 py-1 px-3 rounded-full text-sm hover:bg-blue-500/20 
-                  hover:shadow-[0_2px_8px_rgba(59,130,246,0.1)] transition-all"
-                  >
-                      {tech}
-
-                  </span>
-               ) )}
-             </div>
-             <div className="flex justify-between items-center">
-                <a hred="#" className="text-blue-400 hover:text-blue-300 transition-colors my-4"> View Projects →</a>
-             </div>
-       
-       
-    </div>
-</div>
-</div>
-</RevealOnScroll>
-    </section>
-};
+export const Projects = () => (
+  <section id="projects" className="portfolio-work">
+    <RevealOnScroll>
+      <div className="work-inner">
+        <div className="work-heading"><p>01 — SELECTED WORK</p><h2>A few things<br />I’ve made.</h2></div>
+        <div className="work-grid">
+          {projects.map((project, index) => (
+            <article className="work-card" key={project.title}>
+              <div className={`work-image ${project.tone}`} style={{ backgroundImage: `url(https://images.unsplash.com/${project.image}?auto=format&fit=crop&w=1200&q=85)` }}>
+                <span>0{index + 1}</span><b>↗</b>
+              </div>
+              <div className="work-meta"><h3>{project.title}</h3><p>{project.type}</p></div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </RevealOnScroll>
+  </section>
+);

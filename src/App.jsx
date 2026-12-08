@@ -5,7 +5,6 @@ import { Navbar } from './Components/NavBar';
 import { LoadingScreen } from './Components/LoadingScreen';
 import { MobileMenu } from './Components/MobileMenu';
 import { Home } from './Components/section/Home';
-import { About } from './Components/section/About';
 import { Projects } from './Components/section/Projects';
 import { Contact } from './Components/section/Contact';
 import "./index.css"; 
@@ -23,7 +22,6 @@ function App() {
     <Navbar menuOpen={menuOpen} setMenuOpen={setMenuOpen}/>
     <MobileMenu menuOpen={menuOpen} setMenuOpen={setMenuOpen}/>
     <Home />
-    <About/>
     <Projects/>
     <Contact/>
     </div>

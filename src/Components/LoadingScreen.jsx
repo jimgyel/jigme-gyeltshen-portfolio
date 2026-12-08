@@ -4,7 +4,7 @@ import React,{ useState } from "react";
 export const LoadingScreen = ({onComplete}) =>{
 
     const[text, setText] = useState("")
-    const fullText = "<Hello World/>";
+    const fullText = "JIGME / DESIGN";
 
     useEffect(() => {
         let index = 0;
