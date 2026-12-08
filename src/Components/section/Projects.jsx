@@ -66,17 +66,19 @@ const WorkSection = ({ id, label, title, description, projects, secondary = fals
 
 export const Projects = () => {
   const allProjects = [...creativeProjects, ...professionalProjects];
+  const projectCount = allProjects.length;
   const [activeIndex, setActiveIndex] = useState(null);
+  const isLightboxOpen = activeIndex !== null;
 
   useEffect(() => {
-    if (activeIndex === null) return undefined;
+    if (!isLightboxOpen) return undefined;
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') setActiveIndex(null);
-      if (event.key === 'ArrowRight') setActiveIndex((current) => (current + 1) % allProjects.length);
-      if (event.key === 'ArrowLeft') setActiveIndex((current) => (current - 1 + allProjects.length) % allProjects.length);
+      if (event.key === 'ArrowRight') setActiveIndex((current) => (current + 1) % projectCount);
+      if (event.key === 'ArrowLeft') setActiveIndex((current) => (current - 1 + projectCount) % projectCount);
     };
 
     window.addEventListener('keydown', handleKeyDown);
@@ -84,7 +86,7 @@ export const Projects = () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [activeIndex !== null, allProjects.length]);
+  }, [isLightboxOpen, projectCount]);
 
   const openProject = (project) => {
     setActiveIndex(allProjects.findIndex((item) => item.title === project.title));
@@ -114,12 +116,12 @@ export const Projects = () => {
     {activeProject && (
       <div className="work-lightbox" role="dialog" aria-modal="true" aria-label={`${activeProject.title} image viewer`} onClick={() => setActiveIndex(null)}>
         <button className="work-lightbox-close" type="button" onClick={() => setActiveIndex(null)} aria-label="Close image viewer">×</button>
-        <button className="work-lightbox-nav work-lightbox-previous" type="button" onClick={(event) => { event.stopPropagation(); setActiveIndex((activeIndex - 1 + allProjects.length) % allProjects.length); }} aria-label="Previous image">←</button>
+        <button className="work-lightbox-nav work-lightbox-previous" type="button" onClick={(event) => { event.stopPropagation(); setActiveIndex((activeIndex - 1 + projectCount) % projectCount); }} aria-label="Previous image">←</button>
         <figure className="work-lightbox-figure" onClick={(event) => event.stopPropagation()}>
           <img src={activeProject.image} alt={activeProject.alt} />
-          <figcaption><span>{activeProject.title}</span><span>{String(activeIndex + 1).padStart(2, '0')} / {String(allProjects.length).padStart(2, '0')}</span></figcaption>
+          <figcaption><span>{activeProject.title}</span><span>{String(activeIndex + 1).padStart(2, '0')} / {String(projectCount).padStart(2, '0')}</span></figcaption>
         </figure>
-        <button className="work-lightbox-nav work-lightbox-next" type="button" onClick={(event) => { event.stopPropagation(); setActiveIndex((activeIndex + 1) % allProjects.length); }} aria-label="Next image">→</button>
+        <button className="work-lightbox-nav work-lightbox-next" type="button" onClick={(event) => { event.stopPropagation(); setActiveIndex((activeIndex + 1) % projectCount); }} aria-label="Next image">→</button>
       </div>
     )}
     </>
