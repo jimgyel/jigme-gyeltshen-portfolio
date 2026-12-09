@@ -59,7 +59,7 @@ className={`text-2xl font-semibold text-white my-4 transform transition-transfor
                 }
             `}
     >
-        Projects
+        Work
         </a>
         <a  href={contact} 
         onClick={() => setMenuOpen(false)}
