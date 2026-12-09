@@ -2,6 +2,13 @@ import { RevealOnScroll } from '../RevealOnScroll';
 
 const projects = [
   {
+    title: 'AS Bhutan Travels Website',
+    client: 'AS Bhutan Travels',
+    date: 'TOURISM WEBSITE',
+    description: 'Designed a tourism website experience to help visitors explore Bhutan travel services and plan their journeys.',
+    href: 'https://www.asbhutantravels.com/',
+  },
+  {
     title: 'CRST Website',
     client: 'Royal Monetary Authority',
     date: 'APR — MAY 2025',
@@ -9,19 +16,19 @@ const projects = [
   },
   {
     title: 'PThrompay Mobile App',
-    client: 'Digital Payments',
+    client: 'Phuentsholing Thromde',
     date: 'MAY — JUN 2025',
     description: 'Created user flows, wireframes, prototypes and high fidelity screens for a clear digital payment experience.',
   },
   {
-    title: 'Blockchain Land Registry',
-    client: 'Hackathon Project',
+    title: 'Blockchain Land Registry Hackathon',
+    client: 'GovTech',
     date: 'JUN 2025',
     description: 'Designed core system flows and interfaces during a one day, time constrained hackathon.',
   },
   {
     title: 'iComs System',
-    client: 'Enterprise System',
+    client: 'Royal Monetary Authority (RMA)',
     date: 'JUL — AUG 2025',
     description: 'Developed user flows, wireframes and interface designs for core system modules and workflows.',
   },
@@ -63,7 +70,7 @@ const projects = [
   },
   {
     title: 'Vehicle Tracking System',
-    client: 'Fleet Management',
+    client: 'BCTA',
     date: 'APR 2026',
     description: 'Designed real time vehicle location, status and monitoring views for efficient fleet management.',
   },
@@ -81,7 +88,7 @@ const projects = [
   },
   {
     title: 'Mines Administrative System',
-    client: 'MoNER',
+    client: 'Ministry of Energy and Natural Resources',
     date: 'JUN 2026',
     description: 'Designed administrative flows and data interfaces to support mining related operations.',
   },
@@ -92,8 +99,8 @@ const projects = [
     description: 'Designed process focused interfaces and reusable patterns for key administrative workflows.',
   },
   {
-    title: 'IFMIS',
-    client: 'Integrated Financial Management Information System',
+    title: 'Integrated Financial Management Information System',
+    client: 'Ministry of Finance',
     date: 'AUG 2026 — PRESENT',
     description: 'Designing dashboards, approvals and data driven workflows for financial and payroll operations.',
   },
@@ -112,17 +119,29 @@ export const DigitalExperiences = () => (
         </header>
 
         <div className="digital-project-list">
-          {projects.map((project, index) => (
-            <article className="digital-project" key={`${project.title}-${project.client}`}>
-              <span className="digital-project-number">{String(index + 1).padStart(2, '0')}</span>
-              <div className="digital-project-main">
-                <div className="digital-project-meta"><span>{project.client}</span><time>{project.date}</time></div>
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
-              </div>
-              <span className="digital-project-mark" aria-hidden="true">↗</span>
-            </article>
-          ))}
+          {projects.map((project, index) => {
+            const content = (
+              <>
+                <span className="digital-project-number">{String(index + 1).padStart(2, '0')}</span>
+                <div className="digital-project-main">
+                  <div className="digital-project-meta"><span>{project.client}</span><time>{project.date}</time></div>
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
+                </div>
+                {project.href && <span className="digital-project-mark" aria-hidden="true">↗</span>}
+              </>
+            );
+
+            return project.href ? (
+              <a className="digital-project digital-project-link" href={project.href} target="_blank" rel="noreferrer" key={`${project.title}-${project.client}`} aria-label={`Visit ${project.title}`}>
+                {content}
+              </a>
+            ) : (
+              <article className="digital-project digital-project-static" key={`${project.title}-${project.client}`}>
+                {content}
+              </article>
+            );
+          })}
         </div>
       </div>
     </RevealOnScroll>

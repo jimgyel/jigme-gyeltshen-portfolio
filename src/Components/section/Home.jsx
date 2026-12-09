@@ -13,7 +13,7 @@ export const Home = () => (
         </div>
       </div>
       <div className="hero-footer">
-        <div className="hero-socials"><a href="#projects">INSTAGRAM</a><a href="#projects">BEHANCE</a><a href={contactPage}>LINKEDIN</a></div>
+        <div className="hero-socials"><a href="https://www.tiktok.com/@webwispbhutan2025" target="_blank" rel="noreferrer">TIKTOK</a><a href="https://www.behance.net/jmkelly1" target="_blank" rel="noreferrer">BEHANCE</a><a href="https://www.linkedin.com/in/jigme-gyeltshen-037395284/" target="_blank" rel="noreferrer">LINKEDIN</a></div>
         <a href={contactPage} className="availability">[ AVAILABLE FOR PROJECTS ]</a>
       </div>
     </div>

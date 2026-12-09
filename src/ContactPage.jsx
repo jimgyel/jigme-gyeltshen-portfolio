@@ -1,14 +1,18 @@
 import { useState } from 'react';
 import { Navbar } from './Components/NavBar';
 import { MobileMenu } from './Components/MobileMenu';
+import { LoadingScreen } from './Components/LoadingScreen';
 import { Contact } from './Components/section/Contact';
 import contactArtwork from './assets/info-background.jpg';
 
 export const ContactPage = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(false);
 
   return (
-    <div className="contact-page-shell">
+    <>
+    {!isLoaded && <LoadingScreen onComplete={() => setIsLoaded(true)} />}
+    <div className={`contact-page-shell transition-opacity duration-700 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
       <Navbar menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
       <MobileMenu menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
       <main className="contact-page-main">
@@ -19,7 +23,6 @@ export const ContactPage = () => {
             <p>Have an opportunity in mind? I’m available for design and development work. Tell me what you’re working on and let’s create something meaningful.</p>
             <a className="contact-hero-cta" href="#contact">[ SEND A MESSAGE ] <span>↘</span></a>
           </div>
-          <div className="contact-hero-note">GRAPHIC DESIGN&nbsp; · &nbsp;UI/UX&nbsp; · &nbsp;WEB DEVELOPMENT</div>
         </section>
 
         <section className="contact-information" aria-label="Contact information and message form">
@@ -61,6 +64,8 @@ export const ContactPage = () => {
             <div className="info-footer-label">SOCIAL</div>
             <a href="https://www.tiktok.com/@webwispbhutan2025" target="_blank" rel="noreferrer">TikTok</a>
             <a href="https://wa.me/97517824022" target="_blank" rel="noreferrer">WhatsApp</a>
+            <a href="https://www.behance.net/jmkelly1" target="_blank" rel="noreferrer">Behance</a>
+            <a href="https://www.linkedin.com/in/jigme-gyeltshen-037395284/" target="_blank" rel="noreferrer">LinkedIn</a>
           </div>
           <div className="info-footer-column">
             <div className="info-footer-label">STUDIO</div>
@@ -76,5 +81,6 @@ export const ContactPage = () => {
         </div>
       </footer>
     </div>
+    </>
   );
 };

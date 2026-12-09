@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Navbar } from './Components/NavBar';
 import { MobileMenu } from './Components/MobileMenu';
+import { LoadingScreen } from './Components/LoadingScreen';
 import infoArtwork from './assets/info-background.jpg';
 import practiceArtwork from './assets/jigme-portrait.jpeg';
 import javascriptLogo from './assets/JavaScript_shield_logo_(no_text).svg';
@@ -129,6 +130,7 @@ const EducationTimeline = () => {
 
 export const InfoPage = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
     const sections = document.querySelectorAll('.info-page-main > section, .info-page-main > footer, .who-followup > .who-section');
@@ -150,7 +152,9 @@ export const InfoPage = () => {
   }, []);
 
   return (
-    <div className="info-page-shell">
+    <>
+    {!isLoaded && <LoadingScreen onComplete={() => setIsLoaded(true)} />}
+    <div className={`info-page-shell transition-opacity duration-700 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
       <Navbar menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
       <MobileMenu menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
       <main className="info-page-main">
@@ -279,6 +283,8 @@ export const InfoPage = () => {
               <div className="info-footer-label">SOCIAL</div>
               <a href="https://www.tiktok.com/@webwispbhutan2025" target="_blank" rel="noreferrer">TikTok</a>
               <a href="https://wa.me/97517824022" target="_blank" rel="noreferrer">WhatsApp</a>
+              <a href="https://www.behance.net/jmkelly1" target="_blank" rel="noreferrer">Behance</a>
+              <a href="https://www.linkedin.com/in/jigme-gyeltshen-037395284/" target="_blank" rel="noreferrer">LinkedIn</a>
             </div>
             <div className="info-footer-column">
               <div className="info-footer-label">STUDIO</div>
@@ -295,5 +301,6 @@ export const InfoPage = () => {
         </footer>
       </main>
     </div>
+    </>
   );
 };
