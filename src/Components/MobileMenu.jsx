@@ -1,8 +1,3 @@
-import React, { useState, useEffect } from 'react';
-
-
-
-
 export const MobileMenu = ({menuOpen, setMenuOpen}) => {
     const home = import.meta.env.BASE_URL;
     const contact = `${home}contact.html`;
@@ -29,16 +24,6 @@ aria-label="Close menu"
 </button>
 
 
-<a  href={`${home}#home`} 
-onClick={() => setMenuOpen(false)}
-className={`text-2xl font-semibold text-white my-4 transform transition-transform duration-300
-    ${menuOpen
-         ? "opacity-100 translate-y-0"
-         : "opacity-0 translate-y-5"
-        }
-    `}
-    > Home</a>
-       
         <a  href={`${home}info.html`} 
         onClick={() => setMenuOpen(false)}
         className={`text-2xl font-semibold text-white my-4 transform transition-transform duration-300
@@ -71,6 +56,19 @@ className={`text-2xl font-semibold text-white my-4 transform transition-transfor
             `}
     >
         Contact
+        </a>
+
+        <a href={`${home}Jigme Gyeltshen CV.pdf`}
+        download="Jigme Gyeltshen CV.pdf"
+        onClick={() => setMenuOpen(false)}
+        className={`text-2xl font-semibold text-white my-4 transform transition-transform duration-300
+            ${menuOpen
+                 ? "opacity-100 translate-y-0"
+                 : "opacity-0 translate-y-5"
+                }
+            `}
+        >
+        Download CV
         </a>
 
 

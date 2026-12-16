@@ -16,7 +16,7 @@ export const Navbar = ({ menuOpen, setMenuOpen }) => {
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? 'CLOSE ×' : 'MENU +'}</button>
         <div className="nav-links">
           <a href={`${home}#projects`}>WORK</a><a href={`${home}info.html`}>INFO</a><a href={contact}>CONTACT</a>
-          <a className="nav-project" href={contact}>[ DOWNLOAD CV ]</a>
+          <a className="nav-project" href={`${home}Jigme Gyeltshen CV.pdf`} download="Jigme Gyeltshen CV.pdf">[ DOWNLOAD CV ]</a>
         </div>
       </div>
     </nav>

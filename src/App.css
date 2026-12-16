@@ -474,7 +474,9 @@ a { color: inherit; text-decoration: none; }
 
 @media (max-width: 520px) {
   .work-grid { grid-template-columns: 1fr; gap: 30px; }
-  .work-image { height: min(124vw, 620px); min-height: 300px; aspect-ratio: auto; }
+  .work-image { width: 100%; height: auto; min-height: 0; aspect-ratio: 4 / 5; }
+  .work-card-caption { align-items: flex-start; }
+  .work-card-caption p, .work-card-caption span { line-height: 1.5; }
 }
 
 @media (prefers-reduced-motion: reduce) {
