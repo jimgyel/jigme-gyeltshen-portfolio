@@ -15,6 +15,71 @@ import zhabdrungPoster from '../../assets/Zhabdrung kuchoe final.png';
 import gyalseyPoster from '../../assets/WhatsApp Image 2026-12-08 at 12.44.58 PM.jpeg';
 import thirdKingPoster from '../../assets/WhatsApp Image 2026-12-08 at 12.44.58 PM (1).jpeg';
 import gyaltsuenPoster from '../../assets/WhatsApp Image 2026-12-08 at 12.44.58 PM (2).jpeg';
+import nationalDay1 from '../../assets/1.png';
+import nationalDay2 from '../../assets/2.png';
+import nationalDay3 from '../../assets/3.png';
+import nationalDay4 from '../../assets/4.png';
+import nationalDay5 from '../../assets/5.png';
+import nationalDay6 from '../../assets/6.png';
+import nationalDay7 from '../../assets/7.png';
+import nationalDayLogo from '../../assets/national-day-logo.jpeg';
+
+const nationalDayImages = [nationalDay1, nationalDay2, nationalDay3, nationalDay4, nationalDay5, nationalDay6, nationalDay7];
+
+const FeaturedProjects = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const showNext = () => setActiveIndex((current) => (current + 1) % nationalDayImages.length);
+  const showPrevious = () => setActiveIndex((current) => (current - 1 + nationalDayImages.length) % nationalDayImages.length);
+
+  return (
+    <section className="featured-projects" aria-labelledby="featured-projects-title">
+      <div className="featured-projects-inner">
+        <div className="featured-projects-heading">
+          <p><span /> FEATURED PROJECTS</p>
+          <h2 id="featured-projects-title">National Day of Bhutan 2026</h2>
+        </div>
+        <div className="featured-projects-layout">
+          <div className="featured-projects-gallery" aria-live="polite">
+            {nationalDayImages.map((image, index) => {
+              const offset = (index - activeIndex + nationalDayImages.length) % nationalDayImages.length;
+              return (
+                <div
+                  className={`featured-projects-slide${offset === 0 ? ' is-active' : ''}`}
+                  key={image}
+                  style={{ '--slide-offset': Math.min(offset, 3) }}
+                  aria-hidden={offset !== 0}
+                >
+                  <img src={image} alt={`National Day of Bhutan 2026 artwork ${String(index + 1).padStart(2, '0')}`} />
+                </div>
+              );
+            })}
+            <span className="featured-projects-count">{String(activeIndex + 1).padStart(2, '0')} / {String(nationalDayImages.length).padStart(2, '0')}</span>
+          </div>
+          <div className="featured-projects-copy">
+            <p className="featured-projects-index">VIDEO OVERLAY FRAMES <span>{String(activeIndex + 1).padStart(2, '0')}</span></p>
+            <h3>One celebration, two formats</h3>
+            <p>Two video overlay frames designed for Bhutan’s 2026 National Day: a vertical version for portrait video and a landscape version for widescreen. Each frame adapts the celebration to its format while keeping the visual identity consistent.</p>
+            <div className="featured-projects-details">
+              <div className="featured-projects-bbs">
+                <span>USED BY</span>
+                <img src="https://i1.sndcdn.com/avatars-000146253973-82ovh9-t1080x1080.jpg" alt="BBS Bhutan logo" loading="lazy" />
+                <strong>BBS</strong>
+              </div>
+              <div className="featured-projects-national-logo">
+                <img src={nationalDayLogo} alt="Bhutan National Day logo" loading="lazy" />
+                <strong>National Day of Bhutan</strong>
+              </div>
+            </div>
+            <div className="featured-projects-controls">
+              <button type="button" onClick={showPrevious} aria-label="Previous National Day image">←</button>
+              <button type="button" onClick={showNext} aria-label="Next National Day image">NEXT IMAGE <span>→</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
 
 const creativeProjects = [
   { title: 'Dragons on Tour', type: 'MUSIC EVENT POSTER', image: dragonTourPoster, alt: 'Dragons on Tour event poster by Higher Perspective Entertainment' },
@@ -96,6 +161,7 @@ export const Projects = () => {
 
   return (
     <>
+    <FeaturedProjects />
     <WorkSection
       id="projects"
       label="01. FREELANCE & CREATIVE DESIGNS"
@@ -106,7 +172,7 @@ export const Projects = () => {
     />
     <WorkSection
       id="professional-designs"
-      label="02. PROFESSIONAL & CORPORATE DESIGNS"
+      label="01. PROFESSIONAL & CORPORATE DESIGNS"
       title={<>Designs for business,<br />culture and community.</>}
       description="Professional campaigns, commemorative artwork and product promotions created with NGN Technologies."
       projects={professionalProjects}
